@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency และ CPR Box</title>
+<meta name="claude:search" content="เว็บแอปสำหรับกล่อง Emergency Box และ CPR Box ในหอผู้ป่วย มีข้อมูลยา 9 รายการใน CPR Box และ 13 รายการใน Emergency Box แยกหน้าต่อยาตามแนวทาง ACLS และขนาดยาเด็กตาม PALS พร้อมตารางผสม Amiodarone อุปกรณ์ ขั้นตอนใช้งาน และแบบตรวจเช็คกล่องประจำเวร หน้าตาเหมือนแอปอ้างอิงทางคลินิกพื้นขาวแถบแดง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1214);--ink:light-dark(#111417,#eef1f3);--mute:light-dark(#5a636b,#9aa4ac);--line:light-dark(#dde2e6,#2a3136);--panel:light-dark(#f4f6f7,#171c20);--red:light-dark(#c8102e,#ff5a6e);--redt:light-dark(#fde8eb,#3a1118);--grn:light-dark(#0b7a52,#4fd19a);--grnt:light-dark(#e3f4ec,#0f2c21);--amb:light-dark(#9a5200,#ffb547);--ambt:light-dark(#fff2dd,#33240c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{line-height:1.12;margin:0}h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:20px;margin:0 0 10px}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,select,input{font:inherit;font-size:16px}
+button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+input,select{min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+label{display:block;font-size:14px;color:var(--mute);font-weight:600}label input,label select{margin-top:4px;color:var(--ink);font-weight:400}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}.note{font-size:14px;color:var(--mute)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+ul.l{margin:0;padding-left:20px}ul.l li{margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:var(--ink);color:var(--bg)}
+header .band{padding-block:16px 0}
+header h1{font-size:clamp(24px,3.6vw,36px)}
+header p{margin:4px 0 12px;opacity:.75;font-size:15px}
+#nav{display:flex;gap:4px;overflow-x:auto}
+#nav a{flex:none;padding:12px 16px;color:inherit;text-decoration:none;font-weight:600;border-radius:10px 10px 0 0;opacity:.72;min-height:44px}
+#nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+#nav a.cpr{color:#ff8a98}#nav a.cpr[aria-current=page]{color:var(--red)}
+</style>
+<header><div class="band"><div class="wrap">
+<h1>Emergency Box และ CPR Box</h1>
+<p>ข้อมูลยา อุปกรณ์ ขั้นตอนใช้งาน และการตรวจเช็คกล่อง</p>
+<nav id="nav" aria-label="เมนูหลัก">
+<a href="#cpr-box" class="cpr">ยา CPR Box</a>
+<a href="#emergency-box">ยา Emergency Box</a>
+<a href="#check">ตรวจเช็คกล่อง</a>
+</nav>
+</div></div></header>
+
+<main>
+
+<style>
+.pt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:14px 0 18px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,155px),1fr));gap:8px;margin:14px 0 6px}
+.pick a{display:block;padding:10px 12px;border-radius:12px;border:1px solid var(--line);border-left:5px solid var(--red);color:var(--ink);text-decoration:none;background:var(--bg);min-height:44px}
+.pick a b{display:block;font-size:16px;line-height:1.25}
+.pick a span{display:block;font-size:13px;color:var(--mute);line-height:1.35;margin-top:2px}
+.pick a[aria-current=page]{background:var(--red);border-color:var(--red);color:#fff}.pick a[aria-current=page] span{color:#ffe3e7}
+.pick.g a{border-left-color:var(--grn)}.pick.g a[aria-current=page]{background:var(--grn);border-color:var(--grn)}.pick.g a[aria-current=page] span{color:#e3f4ec}
+.dashw{border-top:3px solid var(--red);margin-top:10px}.dashw.g{border-top-color:var(--grn)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;padding:18px 0;border-bottom:1px solid var(--line)}
+.top h2{font-size:clamp(30px,4.6vw,48px);line-height:1.05}
+.top .cls{color:var(--mute);margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:14px;font-weight:700;padding:4px 10px;border-radius:8px;background:var(--panel)}
+.tag.ha{background:var(--red);color:#fff}.tag.ct{background:var(--ambt);color:var(--amb)}
+.qty{text-align:right}.qty b{display:block;font-size:clamp(44px,6.5vw,68px);line-height:1;color:var(--red)}.qty span{color:var(--mute);font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.facts div{background:var(--bg);padding:14px 14px 14px 0}.facts small{display:block;color:var(--mute);font-size:13px;font-weight:600}.facts b{font-size:17px}
+@media(max-width:560px){.top{grid-template-columns:1fr}.qty{text-align:left}}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;margin-top:24px}@media(max-width:860px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.sec{margin-bottom:24px}
+.acls{background:var(--red);color:#fff;border-radius:16px;padding:16px 18px}.acls h3{color:#fff}
+.dose{display:grid;gap:10px}
+.dose article{background:var(--bg);color:var(--ink);border-radius:12px;padding:12px 16px}
+.dose h4{margin:0 0 4px;font-size:16px}
+.dose .ad{font-size:clamp(20px,2.6vw,26px);font-weight:700;line-height:1.25;margin:2px 0}
+.dose .how{color:var(--mute);font-size:15px;margin:6px 0 0}
+.ped{background:var(--bg);color:var(--ink);border-radius:12px;padding:12px 16px;margin-top:12px;border:2px solid var(--amb)}
+.ped h4{margin:0 0 8px;font-size:16px;color:var(--amb)}
+.ped .pr{padding:8px 0;border-top:1px solid var(--line)}.ped .pr:first-of-type{border-top:0;padding-top:0}
+.ped .pt2{font-size:14px;color:var(--mute);font-weight:600}.ped .pa{font-size:18px;font-weight:700;line-height:1.3}.ped .ph{font-size:14px;color:var(--mute)}
+.ped p.pn{margin:8px 0 0;font-size:13px;color:var(--mute)}
+.mix{background:var(--bg);color:var(--ink);border-radius:12px;padding:12px 14px;margin-top:10px}
+.mix h4{margin:0 0 8px;font-size:16px}.mix table{font-size:15px}.mix th{font-size:13px}.mix p{margin:10px 0 0;font-size:15px}
+@media(max-width:600px){.mix thead{display:none}.mix tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.mix td{border:0;padding:2px 0}.mix td:first-child{font-weight:700}}
+.warn{background:var(--redt);border-radius:14px;padding:14px 18px}.warn h3{color:var(--red)}
+.mon{background:var(--panel);border-radius:14px;padding:14px 18px}
+.rep{border:2px solid var(--red);border-radius:14px;padding:12px 16px;margin-top:14px}.rep b{color:var(--red)}
+ol.prep{margin:0;padding-left:22px}ol.prep li{margin-bottom:6px}
+.anti{border:2px dashed var(--line);border-radius:14px;padding:12px 16px;margin-top:14px;font-size:15px}
+.nav2{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:16px}
+.nav2 a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+</style>
+<section id="cpr-box" class="band view" hidden><div class="wrap">
+<div class="row" style="justify-content:space-between"><h2 style="color:var(--red)">ยาในกล่อง CPR Box</h2><span class="tag ha" style="background:var(--redt);color:var(--red)">ล็อกสีแดง = พร้อมใช้</span></div>
+<nav class="pick" id="cPick" aria-label="รายการยา CPR Box"></nav>
+<div class="dashw" id="cDash" aria-live="polite"></div>
+<details style="margin-top:24px"><summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">อุปกรณ์ใน CPR Box และขั้นตอนใช้งาน</summary>
+<div class="two" style="margin-top:12px">
+<div><h3>ขั้นตอนใช้งาน</h3><ol class="prep" id="cSteps"></ol></div>
+<div><h3>อุปกรณ์</h3><div class="scroll"><table class="stack" id="cEq"><thead><tr><th>หมวด</th><th>อุปกรณ์</th><th>จำนวน</th></tr></thead><tbody></tbody></table></div><p class="note">รายการอุปกรณ์เป็นตัวอย่างจากคู่มือ ปรับให้ตรงกับหน่วยงาน</p></div>
+</div></details>
+<p class="note" style="margin-top:18px">ขนาดยาตามแนวทาง AHA ACLS สำหรับผู้ใหญ่ (50% Glucose และ Diazepam ใช้แนวทางมาตรฐาน) ขนาดยาเด็กตามแนวทาง PALS เป็นค่าอ้างอิงต่อน้ำหนัก ให้ทวนสอบกับตารางยาเด็กของโรงพยาบาล ใช้ประกอบคำสั่งแพทย์เท่านั้น และตรวจกับฉลากยาจริงในกล่องก่อนใช้ทุกครั้ง</p>
+</div></section>
+
+<style>
+.lock{border-radius:10px;padding:6px 12px;font-weight:700;font-size:15px;background:var(--grnt);color:var(--grn)}
+</style>
+<section id="emergency-box" class="band view" hidden><div class="wrap">
+<div class="row" style="justify-content:space-between"><h2 style="color:var(--grn)">ยาในกล่อง Emergency Box</h2><span class="lock">ล็อกสีเขียว = พร้อมใช้</span></div>
+<p style="max-width:70ch">ใช้ดูแลผู้ป่วยอาการทรุดลงที่<b>ยังมีชีพจร</b> เช่น หายใจลำบาก ความดันต่ำ ชัก แพ้รุนแรง เจ็บหน้าอกจากหัวใจขาดเลือด หัวใจเต้นผิดจังหวะ ถ้าคลำชีพจรไม่ได้ เริ่ม CPR และใช้ <a href="#cpr-box" style="color:var(--red);font-weight:700">CPR Box</a> ทันที</p>
+<nav class="pick g" id="ePick" aria-label="รายการยา Emergency Box"></nav>
+<div class="dashw g" id="eDash" aria-live="polite"></div>
+<details style="margin-top:24px"><summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">อุปกรณ์ใน Emergency Box และขั้นตอนใช้งาน</summary>
+<div class="two" style="margin-top:12px">
+<div><h3>ขั้นตอนใช้งาน</h3><ol class="prep" id="eSteps"></ol></div>
+<div><h3>อุปกรณ์</h3><div class="scroll"><table class="stack" id="eEq"><thead><tr><th>อุปกรณ์</th><th>ขนาด</th><th>จำนวน</th></tr></thead><tbody></tbody></table></div><p class="note">รายการอุปกรณ์เป็นตัวอย่างจากคู่มือ ปรับให้ตรงกับหน่วยงาน</p></div>
+</div></details>
+<p class="note" style="margin-top:18px">ขนาดยาสำหรับผู้ใหญ่ตามแนวทาง AHA ACLS และแนวทางมาตรฐาน ขนาดยาเด็กตามแนวทาง PALS เป็นค่าอ้างอิงต่อน้ำหนัก ให้ทวนสอบกับตารางยาเด็กของโรงพยาบาล ใช้ประกอบคำสั่งแพทย์เท่านั้น และตรวจกับฉลากยาจริงในกล่องก่อนใช้ทุกครั้ง</p>
+</div></section>
+
+<style>
+.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.chk fieldset{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0}
+.chk legend{font-weight:700;padding:0 6px}
+.ci{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ci input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--grn)}
+.bar{height:10px;border-radius:5px;background:var(--panel);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--grn)}
+</style>
+<section id="check" class="band view" hidden><div class="wrap">
+<h2>ตรวจเช็คกล่องประจำเวร</h2>
+<div class="pt">
+<label>วันที่<input id="kDate" type="date"></label>
+<label>เวร<select id="kShift"><option>เช้า</option><option>บ่าย</option><option>ดึก</option></select></label>
+<label>ผู้ตรวจ<input id="kBy"></label>
+<label>ผู้ตรวจซ้ำ<input id="kBy2"></label>
+</div>
+<div class="chk" id="chk"></div>
+<div class="row" style="margin-top:16px"><button id="kCopy" style="background:var(--ink);color:var(--bg)">คัดลอกผลตรวจ</button><button id="kClear">เริ่มตรวจใหม่</button></div>
+<p class="note">ทุกเดือนให้เปิดกล่องตรวจนับครบทุกรายการและวันหมดอายุ ยาที่จะหมดอายุภายใน 3 เดือนให้แลกกับห้องยา ถ้าเติมของไม่ได้ทันที แขวนป้าย “กล่องไม่พร้อมใช้” และแจ้งหัวหน้าเวร</p>
+</div></section>
+</main>
+
+<div id="toast" role="status" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s"></div>
+
+<script>
+{
+const D=[
+{id:'adrenaline',name:'Adrenaline inj.',alt:'Epinephrine',cls:'Catecholamine / Vasopressor',qty:'10 amp',str:'1 mg/mL (1:1,000) หรือ 1 mg/amp',route:'IV, IO, IM, SC',store:'หลังผสมเก็บได้ 24 ชม. ที่ 25 °C หรือในตู้เย็น',ha:1,
+ped:[{t:'Cardiac arrest',a:'0.01 mg/kg IV/IO ทุก 3–5 นาที (สูงสุด 1 mg)',h:'ใช้สารละลาย 0.1 mg/mL (1 amp + NSS 9 mL) = 0.1 mL/kg'},{t:'ให้ทาง ET tube',a:'0.1 mg/kg',h:'ใช้ 1 mg/mL = 0.1 mL/kg'},{t:'หัวใจเต้นช้าที่มีอาการ',a:'0.01 mg/kg IV/IO ทุก 3–5 นาที',h:''},{t:'Anaphylaxis',a:'0.01 mg/kg IM (สูงสุด 0.3 mg เด็กเล็ก, 0.5 mg วัยรุ่น)',h:'ใช้ 1 mg/mL ฉีดต้นขาด้านนอก'}],
+acls:[{t:'Cardiac arrest ทุกจังหวะ',a:'1 mg IV/IO ทุก 3–5 นาที',h:'PEA/Asystole ให้เร็วที่สุด · VF/pVT ให้หลังช็อกครั้งที่ 2 · flush NSS 20 mL ยกแขนสูง'},{t:'หัวใจเต้นช้าที่มีอาการ (Atropine ไม่ได้ผล)',a:'2–10 mcg/min IV infusion',h:'ปรับตามชีพจรและความดัน ตามแพทย์สั่ง'},{t:'Anaphylaxis',a:'0.5 mg IM (1 mg/mL) ซ้ำได้ทุก 5–15 นาที',h:'ฉีดที่ต้นขาด้านนอก'}],
+prep:['Cardiac arrest: ดูดยา 1 mg (1 mL) push ได้เลย ไล่ตามด้วยน้ำเกลือ 20 mL ยกแขนสูง 10–20 วินาที','ทำสารละลาย 1:10,000: Adrenaline 1 amp + NSS 9 mL ได้ 0.1 mg/mL','IM ใช้ 1:1,000 ไม่ต้องเจือจาง ฉีดที่ต้นขาด้านนอก','ติดป้ายชื่อยาและความเข้มข้นที่ syringe ทุกครั้ง'],
+warn:['ข้อห้ามใช้: ผู้ป่วยความดันโลหิตสูง','ระวังในโรคหัวใจเต้นผิดจังหวะ โรคหลอดเลือดส่วนปลาย และผู้ที่ใช้ยา MAOIs ภายใน 2 สัปดาห์','ระวังสับสนความเข้มข้น 1:1,000 กับ 1:10,000','ยารั่วนอกหลอดเลือดทำให้ผิวซีด เขียว หรือเนื้อตายได้'],
+comp:['เข้ากันได้: D5W, D10W, D5S, NSS, LRS, Ringer’s solution','ห้ามผสมร่วมกับ Aminophylline, Sodium bicarbonate, Diazepam, Phenobarbital, Phenytoin'],
+mon:['วัด BP, HR ทันทีเมื่อผู้ป่วยเริ่มมีชีพจรหลัง CPR','Anaphylaxis: วัด V/S ทุก 10 นาที จนครบ 30 นาที','IV drip สำหรับ Hypotension: วัด V/S ทุก 1 ชม. ตลอดที่ให้ยา','ตรวจ IV site ทุก 1 ชม. ดูยารั่วหรือหลอดเลือดดำอักเสบ','ตรวจผิวซีด เย็น เขียวที่ปลายมือปลายเท้าทุก 1 ชม. ถ้าพบให้เปลี่ยนตำแหน่งให้ยา']},
+{id:'adenosine',name:'Adenosine inj.',alt:'Adenocor',cls:'Antiarrhythmic (AV nodal blocker)',qty:'5 amp',str:'6 mg/2 mL',route:'IV push เร็ว ใกล้หลอดเลือดดำที่สุด',store:'อุณหภูมิห้อง ห้ามแช่เย็น (ตกผลึก)',ha:1,
+ped:[{t:'SVT ครั้งแรก',a:'0.1 mg/kg IV/IO push เร็ว (สูงสุด 6 mg)',h:'flush NSS 5–10 mL ตามทันที'},{t:'ครั้งที่ 2',a:'0.2 mg/kg IV/IO push เร็ว (สูงสุด 12 mg)',h:''}],
+acls:[{t:'SVT ที่ยังมีชีพจร (QRS แคบ สม่ำเสมอ)',a:'6 mg IV push เร็ว',h:'flush NSS 20 mL ตามทันที'},{t:'ถ้าไม่หายใน 1–2 นาที',a:'12 mg IV push เร็ว',h:'flush NSS 20 mL ตามทันที'}],
+prep:['เปิดเส้นที่แขนหรือข้อพับ ฉีดใกล้หลอดเลือดดำให้มากที่สุด','ต่อ three-way: syringe ยา และ syringe NSS 20 mL พร้อมกัน','ฉีดยาเร็วแล้ว flush NSS ทันที ยกแขนขึ้น','บันทึก rhythm strip ขณะให้ยา'],
+warn:['ข้อห้ามใช้: แพ้ Adenosine, AV block ระดับ 2 และ 3, Sick sinus syndrome (ยกเว้นใส่เครื่องกระตุ้นหัวใจ)','ข้อห้ามใช้: Atrial flutter หรือ fibrillation, VT, โรคหอบหืด','ห้ามใช้ในหัวใจหยุดเต้น'],
+comp:['ไม่ให้ร่วมกับยาใดๆ'],
+mon:['Monitor EKG ตลอดขณะให้ยา และแพทย์ต้องยืนสังเกตผู้ป่วยตลอดเวลา','วัด BP, HR หลังให้ยา','แจ้งผู้ป่วยก่อนว่าอาจหน้าแดง ร้อนวูบวาบ แน่นหน้าอก ซึ่งหายเองใน 2–3 นาที','อาการข้างเคียงอื่น: หายใจลำบาก หลอดลมตีบ ปวดศีรษะ'],rep:'BP > 160/90 mmHg หรือ HR > 120 ครั้ง/นาที'},
+{id:'amiodarone',name:'Amiodarone inj.',alt:'Amiodarone HCl',cls:'Antiarrhythmic class III',qty:'4 amp',str:'150 mg/3 mL',route:'IV, IO',store:'ไม่เกิน 25 °C ป้องกันแสง',ha:1,
+ped:[{t:'VF/pVT ที่ช็อกไม่หาย',a:'5 mg/kg IV/IO bolus (สูงสุด 300 mg ต่อครั้ง)',h:'ซ้ำได้รวมไม่เกิน 3 ครั้ง (15 mg/kg)'},{t:'SVT/VT ที่ยังมีชีพจร',a:'5 mg/kg IV/IO หยดใน 20–60 นาที (สูงสุด 300 mg)',h:'ปรึกษากุมารแพทย์โรคหัวใจ'}],
+acls:[{t:'VF/pVT ที่ช็อกไม่หาย (หัวใจหยุดเต้น)',a:'300 mg (2 amp = 6 mL) IV/IO push',h:'ให้หลังช็อกครั้งที่ 3 · ให้ไม่เจือจางได้ หรือเจือจางใน D5W 20 mL · ไล่ตามด้วยสารน้ำ 20 mL ยกแขนสูง'},{t:'ถ้ายังไม่หาย',a:'ครั้งที่ 2: 150 mg (1 amp = 3 mL) IV/IO push',h:'ให้ครั้งเดียว ผสมแบบเดียวกับครั้งแรก'},{t:'VT ที่ยังมีชีพจร หรือหลังได้ ROSC',a:'150 mg ใน D5W 100 mL หยดใน 10 นาที',h:'แล้วต่อด้วย maintenance ตามตารางด้านล่าง ตามแพทย์สั่ง'}],
+mix:{title:'ตารางผสม Amiodarone (ใช้ D5W เท่านั้น)',rows:[['หัวใจหยุดเต้น ครั้งที่ 1','300 mg = 2 amp (6 mL)','ไม่เจือจาง หรือ + D5W 20 mL','IV/IO push ทันที'],['หัวใจหยุดเต้น ครั้งที่ 2','150 mg = 1 amp (3 mL)','ไม่เจือจาง หรือ + D5W 20 mL','IV/IO push ทันที'],['Rapid (มีชีพจร)','150 mg = 1 amp (3 mL)','+ D5W 100 mL','ใน 10 นาที (15 mg/min) ≈ 620 mL/hr'],['Slow 6 ชม.แรก','360 mg = 2.4 amp (7.2 mL)','เติม D5W ให้ได้ปริมาตรรวม 200 mL (1.8 mg/mL)','1 mg/min = 33 mL/hr'],['Maintenance 18 ชม.','540 mg = 3.6 amp (10.8 mL)','เติม D5W ให้ได้ปริมาตรรวม 300 mL (1.8 mg/mL)','0.5 mg/min = 17 mL/hr']],note:'สูตรผสมทีเดียวแทน Slow + Maintenance: 900 mg (6 amp = 18 mL) + D5W 482 mL ได้ 500 mL (1.8 mg/mL) · 6 ชม.แรก 33 mL/hr แล้วลดเป็น 17 mL/hr อีก 18 ชม. · ขนาดรวมไม่เกิน 2.2 g ใน 24 ชม.'},
+prep:['ผสมด้วย D5W เท่านั้น ห้ามใช้ NSS เพราะยาตกตะกอน','1 amp (3 mL) = 150 mg','ความเข้มข้นมากกว่า 2 mg/mL ควรให้ทาง central line ถ้ามี (ทางเส้นส่วนปลายทำให้หลอดเลือดดำอักเสบ)','drip ต่อเนื่องให้ทาง infusion pump','หยดนานกว่า 2 ชม. ควรใช้ขวดแก้วหรือถุงชนิด non-PVC ตามที่ห้องยามี'],
+warn:['ข้อห้ามใช้: แพ้ Amiodarone หรือไอโอดีน','ข้อห้ามใช้: Sinus node ทำงานผิดปกติรุนแรง, หัวใจเต้นช้าจนหมดสติ','อาจทำให้ความดันต่ำ หัวใจเต้นช้า QT ยาว'],
+comp:['ใช้ D5W เท่านั้น','ห้ามผสมกับ NSS, Heparin, Aminophylline, Cefazolin, Furosemide'],
+mon:['วัด BP, Pulse ทุก 15 นาที × 3 รอบ','ตรวจ EKG ตลอดการใช้ยา','ติดตาม Serum electrolyte: K, Mg'],rep:'BP < 90/60 mmHg, HR < 60 ครั้ง/นาที หรือ EKG พบ VT, VF, Heart block ให้แจ้งแพทย์ทันที'},
+{id:'atropine',name:'Atropine inj.',alt:'Atropine sulfate',cls:'Anticholinergic',qty:'5 amp',str:'0.6 mg/1 mL ความแรงทั่วไป',route:'IV, IO',store:'อุณหภูมิห้อง',ha:0,
+ped:[{t:'หัวใจเต้นช้าจาก vagal หรือ AV block',a:'0.02 mg/kg IV/IO (สูงสุดครั้งละ 0.5 mg)',h:'ซ้ำได้ 1 ครั้ง · หัวใจเต้นช้าในเด็กส่วนใหญ่เกิดจากขาดออกซิเจน ให้แก้การหายใจก่อน'}],
+acls:[{t:'Symptomatic bradycardia',a:'1 mg IV ทุก 3–5 นาที (รวมไม่เกิน 3 mg)',c:'',h:'ถ้าไม่ได้ผล เตรียม Adrenaline/Dopamine drip และ pacing ตามแพทย์สั่ง'},{t:'พิษสารกำจัดแมลง (Organophosphate)',a:'ตามแพทย์สั่ง (ขนาดสูงกว่าปกติมาก)',c:'',h:'เบิกยาเพิ่มจากห้องยา'}],
+prep:['ความแรง 0.6 mg/mL: 1 mg ≈ 1.7 mL','ให้ IV push แล้วดัน NSS ตาม','จดเวลาและขนาดรวมทุกครั้ง'],
+warn:['ไม่แนะนำใช้เป็นยาประจำใน PEA/Asystole','อาจไม่ได้ผลใน AV block type II, complete heart block และผู้ปลูกถ่ายหัวใจ','ระวังในหัวใจขาดเลือด ต้อหินมุมปิด ต่อมลูกหมากโต'],
+comp:['ห้ามผสมกับ Sodium bicarbonate'],
+mon:['ดู HR และจังหวะหัวใจหลังให้ทุกครั้ง','วัด BP และระดับความรู้สึกตัว','อาการข้างเคียง: หัวใจเต้นเร็ว ปากแห้ง รูม่านตาขยาย ปัสสาวะคั่ง สับสน','เตรียม pacing pads ถ้ายาไม่ได้ผล']},
+{id:'calcium',name:'10% Calcium gluconate inj.',alt:'Calcium gluconate',cls:'Electrolyte',qty:'2 amp',str:'1 g/10 mL (0.45 mEq/mL)',route:'IV เท่านั้น ห้าม IM หรือ SC',store:'หลังเจือจางเก็บได้ 24 ชม. ที่ 25 °C',ha:1,
+ped:[{t:'Hyperkalemia, Hypocalcemia, พิษ Ca channel blocker',a:'60 mg/kg (0.6 mL/kg) IV/IO ช้า',h:'ไม่เกินขนาดผู้ใหญ่ · ตามแพทย์สั่ง'}],
+acls:[{t:'Hyperkalemia หรือสงสัยในขณะกู้ชีพ',a:'10% Calcium gluconate 15–30 mL IV ใน 2–5 นาที',h:'ห้ามให้สายเดียวกับ Sodium bicarbonate'}],
+prep:['IV push: ไม่ต้องเจือจาง อัตรา 0.5–1 mL/min','Infusion: เจือจางก่อน ผู้ใหญ่ไม่เกิน 200 mg/min','ควรผสมใน D5W เพราะ NSS เร่งการขับ Calcium','ผู้ป่วยได้ Digoxin: ห้าม IV push ให้เจือจางในสารละลาย 100 mL นานไม่ต่ำกว่า 1 ชม.'],
+warn:['ห้าม IM หรือ SC','ห้ามให้ IV push ในผู้ป่วยที่ได้ Digoxin','ถ้ามีอาการข้างเคียง ให้เจือจางและลดอัตราเร็ว ถ้ารุนแรงให้หยุดยา'],
+comp:['เข้ากันได้: D5W, D10W','ห้ามผสมกับ Bactrim, Ceftriaxone, Cefazolin, Dexamethasone, Diazepam, Phenytoin, Sodium bicarbonate และสารละลายด่าง (ตกตะกอน)'],
+mon:['วัด HR, BP ทุก 15 นาที × 4 ครั้ง แล้วทุก 4 ชม.','ตรวจ IV site ทุก 1 ชม. ถ้าอักเสบให้เปลี่ยนตำแหน่ง','ติดตาม EKG เมื่อให้แบบ slow IV push','Calcium ต่ำ: ชักกระตุก ปากเบี้ยว นิ้วชา ตะคริว · Calcium สูง: กล้ามเนื้ออ่อนแรง ปวดกระดูก คลื่นไส้อาเจียน'],rep:'HR < 60 ครั้ง/นาที หรือ BP < 90/60 mmHg'},
+{id:'bicarbonate',name:'7.5% Sodium bicarbonate inj.',alt:'NaHCO₃',cls:'Alkalinizing agent',qty:'2 amp',str:'7.5% 50 mL = 44.6 mEq (0.892 mEq/mL)',route:'IV, IO',store:'หลังผสมเก็บได้ 24 ชม. ที่ 25 °C',ha:1,
+ped:[{t:'Hyperkalemia, พิษยา TCA, กรดเกินรุนแรง',a:'1 mEq/kg IV/IO ช้า',h:'ทารกควรเจือจางให้เข้มข้นน้อยลงก่อนให้ ตามแพทย์สั่ง'}],
+acls:[{t:'ไม่ใช่ยาประจำใน Cardiac arrest',a:'ให้เฉพาะ Hyperkalemia หรือพิษยา TCA',h:''},{t:'Hyperkalemia / พิษยา TCA',a:'1 mEq/kg IV bolus',h:'ล้างสายก่อนและหลัง · ห้ามให้สายเดียวกับ Adrenaline หรือ Calcium'}],
+prep:['Cardiac arrest: เจือจางกับ SWFI 1:1 ให้ช้า 5 mL/min','ดันน้ำเกลือล้างสายก่อนและหลังให้','ห้ามให้สายเดียวกับ Adrenaline, Calcium, Atropine, Dopamine'],
+warn:['ข้อห้ามใช้: ด่างเกินรุนแรง (pH > 7.55), Hypernatremia รุนแรง, Hypokalemia รุนแรง','ข้อห้ามใช้: Pulmonary edema รุนแรง, หัวใจล้มเหลว, ไม่มีปัสสาวะโดยไม่มีแผนฟอกไต','ต้องช่วยหายใจให้เพียงพอ เพราะเกิด CO₂ เพิ่ม'],
+comp:['เข้ากันได้: D5S, D5N/2, D5W, NSS','ห้ามผสมกับ Atropine, Calcium salts, Dopamine','ทำให้ Adrenaline เสื่อมฤทธิ์ (ตามคู่มือหัวข้อ Adrenaline)'],
+mon:['ติดตาม Serum HCO₃, K, Calcium, pH และ V/S','ตรวจบริเวณที่ให้ยาว่ามีรั่วหรือไม่'],rep:'HR > 100 หรือ < 60 ครั้ง/นาที, BP < 90/60 หรือ > 140/100 mmHg'},
+{id:'magnesium',name:'50% Magnesium sulfate inj.',alt:'MgSO₄',cls:'Electrolyte / Antiarrhythmic',qty:'2 amp',str:'50% 2 mL = 1 g (8.12 mEq)',route:'IV (เจือจางก่อน), IO, IM',store:'อุณหภูมิห้อง',ha:1,
+ped:[{t:'Torsades de pointes',a:'25–50 mg/kg IV/IO (สูงสุด 2 g)',h:'ไม่มีชีพจร: bolus · มีชีพจร: หยดใน 10–20 นาที · ต้องเจือจางก่อน'}],
+acls:[{t:'Torsades de pointes ขณะหัวใจหยุดเต้น',a:'1–2 g IV/IO push',h:'เจือจางใน D5W 10 mL'},{t:'Torsades de pointes ที่ยังมีชีพจร',a:'1–2 g IV ใน 5–60 นาที',h:'เจือจางใน D5W 50–100 mL'}],
+prep:['ก่อนฉีด IV ต้องเจือจางด้วย D5W หรือ NSS ให้เข้มข้นไม่เกิน 20% (200 mg/mL)','50% 2 mL = 1 g · 2 g = 4 mL','ผู้ป่วยไตเสื่อมรุนแรง ขนาดสูงสุด 20 g/48 ชม.'],
+warn:['ข้อห้ามใช้: แพ้ยา, กล้ามเนื้อหัวใจเสียหาย, Diabetic coma, Heart block, Mg หรือ K สูง','Magnesium สูงเกิน: ซึม กล้ามเนื้ออ่อนแรง กดการหายใจ ชัก PR/QRS ยาว Heart block','ฉีดเร็วทำให้หน้าแดง ความดันต่ำ'],
+comp:['เจือจางได้ด้วย D5W หรือ NSS'],
+mon:['วัด RR, HR ทุก 4 ชม. (RR ไม่ควรต่ำกว่า 16 ครั้ง/นาที, HR 60–100)','ปัสสาวะควรมากกว่า 100 mL/4 ชม.','ติดตาม renal function, K, Calcium','Severe pre-eclampsia: V/S ทุก 1 ชม. บันทึก I/O ทุก 4 ชม.'],rep:'RR < 16 ครั้ง/นาที, HR นอกช่วง 60–100 หรือปัสสาวะ < 100 mL/4 ชม.',anti:'ยาต้านพิษ: 10% Calcium gluconate 10 mL IV ใน 5–10 นาที (มีในกล่อง)'},
+{id:'glucose',name:'50% Glucose 50 mL inj.',alt:'Dextrose 50% (D50W)',cls:'Hypertonic glucose',qty:'2 amp',str:'50% 50 mL = 25 g',route:'IV ทางเส้นใหญ่',store:'อุณหภูมิห้อง',ha:0,
+std:1,
+ped:[{t:'Hypoglycemia',a:'0.5–1 g/kg IV/IO',h:'ห้ามใช้ 50% โดยตรงในเด็ก ให้เจือจางเป็น 10% (D10W 5–10 mL/kg) ตามแพทย์สั่ง'}],
+acls:[{t:'Hypoglycemia',a:'50 mL (25 g) IV ช้า',c:'',h:'ตรวจ DTX ซ้ำหลัง 15 นาที'},{t:'Hyperkalemia (ร่วมกับ Regular insulin)',a:'ตามแพทย์สั่ง',c:'',h:'ติดตาม DTX ใกล้ชิด'}],
+prep:['ให้ช้าทางเส้นใหญ่ เพราะเข้มข้นสูง','ดันน้ำเกลือล้างสายหลังให้','ผู้ป่วยติดสุราหรือขาดสารอาหาร พิจารณา Thiamine ตามแพทย์สั่ง'],
+warn:['ยารั่วนอกเส้นทำให้เนื้อเยื่อตาย','หลอดเลือดดำอักเสบ','ยืนยันน้ำตาลต่ำด้วย DTX ก่อนให้ถ้าทำได้'],
+comp:['ปรึกษาเภสัชกรก่อนผสมกับยาอื่น'],
+mon:['ตรวจ DTX ก่อนให้และ 15 นาทีหลังให้','ประเมินระดับความรู้สึกตัว','ตรวจบริเวณที่ฉีด']},
+{id:'diazepam',name:'Diazepam inj.',alt:'Valium',cls:'Benzodiazepine (วัตถุออกฤทธิ์ต่อจิตและประสาท)',qty:'5 amp',str:'10 mg/2 mL',route:'IV ช้า',store:'อุณหภูมิห้อง เก็บพ้นแสง',ha:1,ct:1,
+std:1,
+ped:[{t:'ชัก / Status epilepticus',a:'0.15–0.2 mg/kg IV ช้า (สูงสุด 10 mg ต่อครั้ง)',h:'ซ้ำได้ 1 ครั้ง ตามแพทย์สั่ง'}],
+acls:[{t:'Seizure / Status epilepticus',a:'5–10 mg IV ช้า ไม่เร็วกว่า 5 mg/นาที',c:'',h:'ซ้ำได้ 1 ครั้งหลัง 5–10 นาที ตามแพทย์สั่ง'}],
+prep:['ห้ามเจือจางหรือผสมกับยาอื่น (ตกตะกอน)','ฉีดเข้าเส้นใหญ่ช้าๆ','ไม่ควรฉีดเข้ากล้าม (ดูดซึมไม่แน่นอน)','ลงบันทึกยาควบคุมและส่งแอมพูลคืนห้องยา'],
+warn:['กดการหายใจ โดยเฉพาะเมื่อให้เร็วหรือร่วมกับยากดประสาทอื่น','ความดันต่ำ','ระวังในผู้สูงอายุและผู้ป่วยโรคปอด'],
+comp:['ห้ามผสมหรือให้ร่วมกับ Adrenaline, Calcium gluconate','ไม่ผสมกับยาอื่นใน syringe เดียวกัน'],
+mon:['เตรียม Ambu bag และออกซิเจนข้างเตียงก่อนให้','วัด RR, SpO₂, BP ทุก 5 นาทีหลังให้','บันทึกลักษณะการชักและเวลา','ประเมินระดับความรู้สึกตัว'],anti:'ยาต้านฤทธิ์: Flumazenil (ไม่ได้อยู่ในกล่อง เบิกจากห้องยา)'}
+];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const pad=n=>String(n).padStart(2,'0');
+const mmss=s=>{s=Math.max(0,Math.floor(s));return pad(Math.floor(s/60))+':'+pad(s%60)};
+const clock=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())};
+const toast=m=>{const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.opacity=0,1800)};
+const copy=async txt=>{try{await navigator.clipboard.writeText(txt);toast('คัดลอกแล้ว')}catch(e){toast('คัดลอกไม่ได้ในหน้านี้')}};
+const li=a=>a.map(x=>'<li>'+esc(x)+'</li>').join('');
+
+/* ---------- static lists ---------- */
+const eEq=[['IV catheter','เบอร์ 18, 20, 22, 24','เบอร์ละ 2 ชิ้น'],['Syringe','3, 5, 10, 20 mL','ขนาดละ 5 ชิ้น'],['เข็มฉีดยา','เบอร์ 18, 21, 24','เบอร์ละ 5 ชิ้น'],['IV set และ Extension tube','–','อย่างละ 2 ชุด'],['NSS 0.9%','500 mL','2 ถุง'],['Oxygen mask with bag, Nasal cannula','ผู้ใหญ่','อย่างละ 2 ชิ้น'],['Nebulizer set','–','2 ชุด'],['Oral airway','เบอร์ 2, 3, 4','เบอร์ละ 1 ชิ้น'],['Tourniquet, สำลีแอลกอฮอล์, Tegaderm','–','อย่างละ 5 ชิ้น'],['ถุงมือสะอาด','S, M','ขนาดละ 1 กล่อง']];
+const cEq=[['Airway','Laryngoscope handle + blade โค้ง เบอร์ 3, 4 (ตรวจไฟติด)','1 ชุด'],['Airway','Endotracheal tube เบอร์ 6.5, 7.0, 7.5, 8.0','เบอร์ละ 2 ชิ้น'],['Airway','Stylet, Magill forceps, Syringe 10 mL สำหรับ cuff','อย่างละ 1 ชิ้น'],['Airway','สายดูดเสมหะ เบอร์ 12, 14 และ Yankauer','อย่างละ 2 ชิ้น'],['Breathing','Ambu bag ผู้ใหญ่ + mask เบอร์ 4, 5 + reservoir bag','1 ชุด'],['Breathing','ที่ยึดท่อช่วยหายใจ, Xylocaine jelly','อย่างละ 1 ชิ้น'],['Breathing','ETCO₂ detector หรือ capnography adaptor','1 ชิ้น'],['Circulation','แผ่นรองหลัง CPR (Backboard)','1 แผ่น'],['Circulation','Defibrillator pads ผู้ใหญ่ / เจลนำไฟฟ้า','2 ชุด'],['Circulation','IV catheter เบอร์ 18, 20 และ IO needle (ถ้ามี)','เบอร์ละ 2 ชิ้น'],['บันทึก','แบบบันทึกการกู้ชีพ (CPR record) และปากกา','2 ชุด']];
+const eSteps=['ประเมิน ABCDE และวัดสัญญาณชีพ ต่อ monitor และให้ออกซิเจน','รายงานแพทย์ด้วย SBAR และรับคำสั่งการรักษา','ตัดล็อกสีเขียว หยิบเฉพาะยาและอุปกรณ์ที่แพทย์สั่ง','ตรวจสอบยา 3 ครั้งก่อนให้ และให้พยาบาลอีกคนตรวจทานยา High alert','เก็บ ampule และ vial เปล่าไว้ในถาดจนจบเหตุการณ์','ประเมินผู้ป่วยซ้ำทุก 5–15 นาที ถ้าคลำชีพจรไม่ได้ เริ่ม CPR และใช้ CPR Box ทันที'];
+const cSteps=['ประเมินความรู้สึกตัว การหายใจ และชีพจร (ไม่เกิน 10 วินาที) ถ้าไม่มีชีพจร ประกาศ Code Blue','เริ่มกดหน้าอกทันที ลึก 5–6 ซม. อัตรา 100–120 ครั้ง/นาที สลับคนกดทุก 2 นาที','คนที่ 2 เข็นรถ Emergency cart มา ตัดล็อกสีแดง วางแผ่นรองหลัง','ติด Defibrillator pads ดูจังหวะหัวใจ ถ้าเป็น VF/pVT ช็อกตามคำสั่งหัวหน้าทีม','ช่วยหายใจด้วย Ambu bag + O₂ 10–15 L/min อัตรา 30:2 จนกว่าจะใส่ท่อ หลังใส่ท่อ 1 ครั้งทุก 6 วินาที','เปิดเส้น IV/IO เตรียมยาตามคำสั่ง ทวนชื่อยาและขนาดยาออกเสียงก่อนให้ทุกครั้ง','ผู้บันทึกจดเวลาทุกเหตุการณ์ลงแบบบันทึกการกู้ชีพ','เมื่อได้ ROSC หรือแพทย์สั่งยุติ ตรวจนับ เติมของ และล็อกกล่องใหม่'];
+const rows=(r)=>r.map(x=>'<tr>'+x.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('');
+$('eEq').tBodies[0].innerHTML=rows(eEq);$('cEq').tBodies[0].innerHTML=rows(cEq);
+$('eSteps').innerHTML=li(eSteps);$('cSteps').innerHTML=li(cSteps);
+
+/* ---------- drug dashboards ---------- */
+const X=[
+{id:'asa',name:'ASA 300 mg tab',alt:'Aspirin (gr.V)',cls:'Antiplatelet',qty:'3 tab',str:'300 mg/tab',route:'รับประทาน (เคี้ยว)',store:'อุณหภูมิห้อง ที่แห้ง',ha:0,
+ped:[{t:'ข้อบ่งใช้ ACS',a:'ไม่ใช้ในเด็ก',h:'เสี่ยง Reye syndrome'}],
+acls:[{t:'สงสัย ACS (เจ็บหน้าอกจากหัวใจขาดเลือด)',a:'162–325 mg เคี้ยวแล้วกลืน',h:'ใช้ 1 เม็ด (300 mg) ให้เร็วที่สุดถ้าไม่มีข้อห้าม ตามแพทย์สั่ง'}],
+prep:['ให้ผู้ป่วยเคี้ยวเม็ดยาแล้วกลืน เพื่อให้ออกฤทธิ์เร็ว','ถามประวัติแพ้ยาและการได้ยาต้านเกล็ดเลือดก่อนให้','ลงเวลาที่ให้ยาในบันทึก'],
+warn:['ข้อห้ามใช้: แพ้ Aspirin หรือ NSAIDs, เลือดออกในทางเดินอาหาร','ระวังในผู้ป่วยหอบหืดที่แพ้ Aspirin, โรคเลือดออกง่าย, ได้ยาต้านการแข็งตัวของเลือด'],
+comp:['ยาเม็ดรับประทาน'],
+mon:['สังเกตอาการเลือดออก เช่น อาเจียนหรือถ่ายเป็นเลือดดำ','ติดตามอาการเจ็บหน้าอกและ EKG 12 leads ตามแพทย์สั่ง','สังเกตอาการแพ้ยา']},
+{id:'cpm',name:'CPM 10 mg inj.',alt:'Chlorpheniramine',cls:'Antihistamine (H1 blocker)',qty:'2 amp',str:'10 mg/1 mL ความแรงทั่วไป',route:'IV ช้า, IM',store:'อุณหภูมิห้อง เก็บพ้นแสง',ha:0,std:1,
+ped:[{t:'แพ้ยา ผื่นลมพิษ',a:'ตามแพทย์สั่ง (ขนาดขึ้นกับอายุ)',h:'ระวังกดการหายใจในเด็กเล็ก'}],
+acls:[{t:'แพ้ยา ผื่นลมพิษ',a:'10 mg IV ช้า หรือ IM',h:'ตามแพทย์สั่ง'},{t:'Anaphylaxis (ยาเสริม)',a:'10 mg IV ช้า',h:'ให้หลัง Adrenaline IM ไม่ใช้แทน Adrenaline'}],
+prep:['IV ให้ช้าๆ ใน 1 นาทีขึ้นไป','IM ฉีดเข้ากล้ามเนื้อมัดใหญ่'],
+warn:['ฉีด IV เร็วทำให้ความดันต่ำ มึนงง','ง่วงซึม ระวังพลัดตกหกล้ม โดยเฉพาะผู้สูงอายุ','ระวังในต้อหินมุมปิด ต่อมลูกหมากโต'],
+comp:['ปรึกษาเภสัชกรก่อนผสมกับยาอื่น'],
+mon:['วัด BP หลังให้ยา','ประเมินผื่น อาการคัน และการหายใจ','ประเมินระดับความรู้สึกตัว']},
+{id:'clopidogrel',name:'Clopidogrel 75 mg tab',alt:'Plavix',cls:'Antiplatelet (P2Y12 inhibitor)',qty:'4 tab',str:'75 mg/tab',route:'รับประทาน',store:'อุณหภูมิห้อง ที่แห้ง',ha:0,
+ped:[{t:'ข้อบ่งใช้ ACS',a:'ไม่ใช้ในเด็กในกรณีฉุกเฉินนี้',h:''}],
+acls:[{t:'ACS (ขนาดเริ่มต้น)',a:'300 mg (4 เม็ด) รับประทาน',h:'ตามแพทย์สั่งเท่านั้น ร่วมกับ Aspirin · บางกรณีแพทย์สั่ง 600 mg หรือไม่ให้ขนาดเริ่มต้น'}],
+prep:['ตรวจสอบคำสั่งแพทย์ว่าให้กี่เม็ด','ถามประวัติเลือดออกและยาต้านการแข็งตัวของเลือดก่อนให้','ลงเวลาที่ให้ยา'],
+warn:['ข้อห้ามใช้: มีเลือดออกอยู่ เช่น เลือดออกในสมองหรือทางเดินอาหาร, แพ้ยา','เพิ่มความเสี่ยงเลือดออก โดยเฉพาะเมื่อให้ร่วมกับ Aspirin หรือยาละลายลิ่มเลือด','แจ้งแพทย์ถ้าผู้ป่วยอาจต้องผ่าตัดหัวใจ'],
+comp:['ยาเม็ดรับประทาน'],
+mon:['สังเกตอาการเลือดออกจากแผล เหงือก ปัสสาวะ อุจจาระ','ติดตาม EKG และอาการเจ็บหน้าอก']},
+{id:'dexamethasone',name:'Dexamethasone inj.',alt:'Dexamethasone sodium phosphate',cls:'Corticosteroid',qty:'3 amp',str:'4 mg/1 mL',route:'IV, IM',store:'อุณหภูมิห้อง เก็บพ้นแสง',ha:0,std:1,
+ped:[{t:'หลอดลมบวม หอบหืด แพ้รุนแรง',a:'ตามแพทย์สั่ง (ขึ้นกับน้ำหนักและข้อบ่งใช้)',h:''}],
+acls:[{t:'แพ้รุนแรง หลอดลมบวม หอบหืดกำเริบ',a:'ตามแพทย์สั่ง (ทั่วไป 4–10 mg IV)',h:'ออกฤทธิ์ช้าหลายชั่วโมง ใช้เสริม ไม่ใช้แทน Adrenaline'}],
+prep:['IV push ช้า 1–2 นาที หรือเจือจางใน NSS/D5W หยด','IM ฉีดเข้ากล้ามเนื้อมัดใหญ่'],
+warn:['ระวังในผู้ป่วยเบาหวาน (น้ำตาลสูง)','ระวังในผู้ป่วยติดเชื้อรุนแรงที่ยังไม่ได้รักษา','ฉีด IV เร็วอาจทำให้คันหรือแสบบริเวณฝีเย็บ'],
+comp:['ห้ามผสมกับ Calcium gluconate (ตกตะกอน)','ปรึกษาเภสัชกรก่อนผสมกับยาอื่น'],
+mon:['ติดตาม DTX ในผู้ป่วยเบาหวาน','ประเมินการหายใจ เสียงหวีด และผื่น','วัด BP']},
+{id:'isdn',name:'Isosorbide dinitrate 5 mg SL',alt:'Isordil',cls:'Nitrate (Vasodilator)',qty:'3 tab',str:'5 mg/tab',route:'อมใต้ลิ้น',store:'อุณหภูมิห้อง เก็บในภาชนะเดิม พ้นแสง',ha:0,
+ped:[{t:'ข้อบ่งใช้ ACS',a:'ไม่ใช้ในเด็กในกรณีฉุกเฉินนี้',h:''}],
+acls:[{t:'เจ็บหน้าอกจากหัวใจขาดเลือด (ACS)',a:'5 mg อมใต้ลิ้น ซ้ำได้ทุก 5 นาที รวมไม่เกิน 3 เม็ด',h:'วัด BP ก่อนทุกเม็ด · ให้เมื่อ SBP ≥ 90 mmHg'}],
+prep:['ให้ผู้ป่วยนั่งหรือนอนก่อนอมยา','วางเม็ดยาใต้ลิ้น ห้ามเคี้ยวหรือกลืน','วัด BP และประเมินอาการเจ็บหน้าอกก่อนให้ทุกครั้ง'],
+warn:['ข้อห้ามใช้: SBP < 90 mmHg หรือลดลงจากเดิม ≥ 30 mmHg','ข้อห้ามใช้: HR < 50 หรือ > 100 ครั้ง/นาที, สงสัย Right ventricular infarction','ข้อห้ามใช้: ได้ยากลุ่ม PDE-5 inhibitor เช่น Sildenafil ภายใน 24 ชม. (Tadalafil ภายใน 48 ชม.)'],
+comp:['ยาอมใต้ลิ้น'],
+mon:['วัด BP, HR ก่อนและหลังให้ 5 นาที','ประเมินระดับความเจ็บหน้าอก (pain score) หลังแต่ละเม็ด','สังเกตอาการปวดศีรษะ หน้ามืด'],rep:'SBP < 90 mmHg หรือเจ็บหน้าอกไม่ดีขึ้นหลังอมยา'}
+];
+const P=Object.fromEntries(D.concat(X).map(d=>[d.id,d]));
+const E=['adrenaline','adenosine','asa','cpm','calcium','clopidogrel','atropine','dexamethasone','diazepam','glucose','isdn','amiodarone','bicarbonate'].map(id=>P[id]);
+const BOX={c:{list:D,pick:'cPick',dash:'cDash',pre:'drug-',view:'cpr-box'},e:{list:E,pick:'ePick',dash:'eDash',pre:'edrug-',view:'emergency-box'}};
+const short=d=>d.name.replace(/ inj\.$/,'').replace(/ tab$/,'').replace(' 50 mL','');
+Object.values(BOX).forEach(b=>$(b.pick).innerHTML=b.list.map((d,i)=>'<a href="#'+b.pre+d.id+'"><b>'+(i+1)+'. '+esc(short(d))+'</b><span>'+esc(d.qty)+' · '+esc(d.acls[0].t)+'</span></a>').join(''));
+const dashHTML=(b,d,i)=>{const L=b.list,n=L.length,p=L[(i+n-1)%n],nx=L[(i+1)%n];
+return '<div class="top"><div><h2>'+esc(d.name)+'</h2><div class="cls">'+esc(d.alt+' · '+d.cls)+'</div><div class="tags">'+(d.ha?'<span class="tag ha">High alert drug</span>':'')+(d.ct?'<span class="tag ct">ยาควบคุม</span>':'')+'<span class="tag">'+(d.std?'แนวทางมาตรฐาน':'AHA ACLS')+'</span><span class="tag">ยาที่ '+(i+1)+' จาก '+n+'</span></div></div><div class="qty"><b>'+esc(d.qty)+'</b><span>สำรองในกล่อง</span></div></div>'
++'<div class="facts">'+[['รูปแบบยา',d.str],['ทางที่ให้',d.route],['การเก็บรักษา',d.store]].map(f=>'<div><small>'+f[0]+'</small><b>'+esc(f[1])+'</b></div>').join('')+'</div>'
++'<div class="dgrid"><div><section class="sec acls"><h3>'+(d.std?'ใช้ขณะฉุกเฉิน · แนวทางมาตรฐาน ผู้ใหญ่':'ขนาดยา · ACLS ผู้ใหญ่')+'</h3><div class="dose">'+d.acls.map(x=>'<article><h4>'+esc(x.t)+'</h4><p class="ad">'+esc(x.a)+'</p>'+(x.h?'<p class="how">'+esc(x.h)+'</p>':'')+'</article>').join('')+'</div>'
++(d.ped?'<div class="ped"><h4>ขนาดยาเด็ก · PALS</h4>'+d.ped.map(x=>'<div class="pr"><div class="pt2">'+esc(x.t)+'</div><div class="pa">'+esc(x.a)+'</div>'+(x.h?'<div class="ph">'+esc(x.h)+'</div>':'')+'</div>').join('')+'<p class="pn">ขนาดต่อน้ำหนักเป็นค่าอ้างอิง แพทย์เป็นผู้คำนวณและสั่ง ทวนสอบกับ Broselow tape หรือตารางยาเด็กของโรงพยาบาล และไม่เกินขนาดผู้ใหญ่</p></div>':'')+(d.mix?'<div class="mix"><h4>'+esc(d.mix.title)+'</h4><div class="scroll"><table><thead><tr><th>ขั้น</th><th>ขนาดยา</th><th>ผสมใน</th><th>อัตรา</th></tr></thead><tbody>'+rows(d.mix.rows)+'</tbody></table></div><p>'+esc(d.mix.note)+'</p></div>':'')+'</section>'
++'<section class="sec"><h3>การเตรียมยาและวิธีให้</h3><ol class="prep">'+li(d.prep)+'</ol></section></div>'
++'<div><section class="sec warn"><h3>ข้อห้ามใช้และข้อควรระวัง</h3><ul class="l">'+li(d.warn)+'</ul></section><section class="sec"><h3>ความเข้ากันได้</h3><ul class="l">'+li(d.comp)+'</ul></section>'
++'<section class="sec mon"><h3>การติดตามและการพยาบาล</h3><ul class="l">'+li(d.mon)+'</ul>'+(d.rep?'<div class="rep"><b>รายงานแพทย์เมื่อ</b> '+esc(d.rep)+'</div>':'')+(d.anti?'<div class="anti">'+esc(d.anti)+'</div>':'')+'</section></div></div>'
++'<div class="nav2"><a href="#'+b.pre+p.id+'">← '+esc(short(p))+'</a><a href="#'+b.pre+nx.id+'">'+esc(short(nx))+' →</a></div>'};
+const showDrug=(k,id)=>{const b=BOX[k];const i=Math.max(0,b.list.findIndex(d=>d.id===id));$(b.dash).innerHTML=dashHTML(b,b.list[i],i);
+document.querySelectorAll('#'+b.pick+' a').forEach((a,j)=>{if(j===i){a.setAttribute('aria-current','page');0}else a.removeAttribute('aria-current')})};
+
+/* ---------- state ---------- */
+const KEY='ecb-app-v1';
+let S={check:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>S);
+
+/* ---------- router ---------- */
+const views=['cpr-box','emergency-box','check'];
+const last={c:D[0].id,e:E[0].id};
+const route=()=>{let h=location.hash.slice(1),v=h;if(h.startsWith('drug-')){v='cpr-box';last.c=h.slice(5)}else if(h.startsWith('edrug-')){v='emergency-box';last.e=h.slice(6)}if(!views.includes(v))v='cpr-box';
+views.forEach(x=>$(x).hidden=x!==v);document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+if(v==='cpr-box')showDrug('c',last.c);if(v==='emergency-box')showDrug('e',last.e)};
+addEventListener('hashchange',()=>{route();const h=location.hash;const t=h.startsWith('#drug-')?$('cDash'):h.startsWith('#edrug-')?$('eDash'):null;if(t)t.scrollIntoView({block:'start'});else scrollTo({top:0})});
+
+
+
+/* ---------- check ---------- */
+const checks={'Emergency Box':['สายล็อกไม่ถูกตัด','ยาครบ 13 รายการ ไม่หมดอายุ','กล่องไม่หมดอายุ (ดูวันหมดอายุที่หน้ากล่อง)'],'CPR Box':['สายล็อกไม่ถูกตัด','ยาครบ 9 รายการ ไม่หมดอายุ','กล่องไม่หมดอายุ (ดูวันหมดอายุที่หน้ากล่อง)']};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const k=S.check;if(!k.date)k.date=today();k.items=k.items||{};
+$('kDate').value=k.date;$('kShift').value=k.shift||'เช้า';$('kBy').value=k.by||'';$('kBy2').value=k.by2||'';
+[['kDate','date'],['kShift','shift'],['kBy','by'],['kBy2','by2']].forEach(([id,f])=>$(id).addEventListener('input',()=>{k[f]=$(id).value;save()}));
+const renderK=()=>{$('chk').innerHTML=Object.entries(checks).map(([g,items],gi)=>{const done=items.filter((_,i)=>k.items[gi+'-'+i]).length;return '<fieldset><legend>'+esc(g)+' · '+done+'/'+items.length+'</legend><div class="bar"><i style="width:'+(done/items.length*100)+'%"></i></div>'+items.map((t,i)=>'<label class="ci"><input type="checkbox" id="k'+gi+'-'+i+'" data-k="'+gi+'-'+i+'"'+(k.items[gi+'-'+i]?' checked':'')+'><span style="color:var(--ink);font-weight:400">'+esc(t)+'</span></label>').join('')+'</fieldset>'}).join('')};
+$('chk').addEventListener('change',e=>{const c=e.target.dataset.k;if(!c)return;k.items[c]=e.target.checked;save();renderK();$('k'+c)?.focus()});
+$('kClear').addEventListener('click',()=>{k.items={};k.date=today();$('kDate').value=k.date;save();renderK()});
+$('kCopy').addEventListener('click',()=>{copy('ผลตรวจเช็คกล่อง วันที่ '+k.date+' เวร'+(k.shift||'เช้า')+'\nผู้ตรวจ: '+(k.by||'-')+' / ผู้ตรวจซ้ำ: '+(k.by2||'-')+'\n'+Object.entries(checks).map(([g,items],gi)=>g+'\n'+items.map((t,i)=>(k.items[gi+'-'+i]?'[✓] ':'[ ] ')+t).join('\n')).join('\n'))});
+
+addEventListener('claude:export',e=>{const ex=d=>({'ยา':d.name,'จำนวน':d.qty,'รูปแบบยา':d.str,'ขนาดยาเด็ก':(d.ped||[]).map(x=>x.t+': '+x.a+(x.h?' ('+x.h+')':'')).join(' | '),'ขนาดยา':d.acls.map(x=>x.t+': '+x.a+(x.h?' ('+x.h+')':'')).join(' | '),'ตารางผสม':d.mix?d.mix.rows.map(r=>r.join(' · ')).join(' | '):'','การเตรียม':d.prep.join(' / '),'ข้อควรระวัง':d.warn.join(' / '),'ความเข้ากันได้':d.comp.join(' / '),'การติดตาม':d.mon.join(' / ')});e.detail.setRows('#eDash',E.map(ex));e.detail.setRows('#cDash',D.map(d=>({'ยา':d.name,'จำนวน':d.qty,'รูปแบบยา':d.str,'ขนาดยาเด็ก':(d.ped||[]).map(x=>x.t+': '+x.a+(x.h?' ('+x.h+')':'')).join(' | '),'ขนาดยา':d.acls.map(x=>x.t+': '+x.a+(x.h?' ('+x.h+')':'')).join(' | '),'ตารางผสม':d.mix?d.mix.rows.map(r=>r.join(' · ')).join(' | '):'','การเตรียม':d.prep.join(' / '),'ข้อควรระวัง':d.warn.join(' / '),'ความเข้ากันได้':d.comp.join(' / '),'การติดตาม':d.mon.join(' / ')})))});
+
+renderK();route();
+}
+</script>
+</body>
+</html>
